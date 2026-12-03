@@ -49,7 +49,7 @@ Run every drift axis against the snapshot and rank the findings. The free axes a
 <Accordion title="Usage and options for dex maintain check">
 
 ```text
-dex maintain check [<object> ...]
+dex maintain check [--include-elementary] [<object> ...]
 ```
 
 **Arguments**
@@ -57,6 +57,12 @@ dex maintain check [<object> ...]
 | Argument | Description | Default |
 | --- | --- | --- |
 | `[<object> ...]` | object to check (default: the whole project) |  |
+
+**Options**
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `--include-elementary` | check the Elementary package's own relations too (left out by default) |  |
 
 </Accordion>
 
@@ -67,7 +73,7 @@ Compare structure against the snapshot: columns, tables, nullability, dangling s
 <Accordion title="Usage and options for dex maintain schema">
 
 ```text
-dex maintain schema [<object> ...]
+dex maintain schema [--include-elementary] [<object> ...]
 ```
 
 **Arguments**
@@ -75,6 +81,12 @@ dex maintain schema [<object> ...]
 | Argument | Description | Default |
 | --- | --- | --- |
 | `[<object> ...]` | object to check (default: the whole project) |  |
+
+**Options**
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `--include-elementary` | check the Elementary package's own relations too (left out by default) |  |
 
 </Accordion>
 
@@ -85,7 +97,7 @@ Compare row counts against the snapshot from free metadata. Objects with no main
 <Accordion title="Usage and options for dex maintain volume">
 
 ```text
-dex maintain volume [<object> ...]
+dex maintain volume [--include-elementary] [<object> ...]
 ```
 
 **Arguments**
@@ -93,6 +105,12 @@ dex maintain volume [<object> ...]
 | Argument | Description | Default |
 | --- | --- | --- |
 | `[<object> ...]` | object to check (default: the whole project) |  |
+
+**Options**
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `--include-elementary` | check the Elementary package's own relations too (left out by default) |  |
 
 </Accordion>
 
@@ -103,7 +121,7 @@ Re-measure key uniqueness, grain and join fanout, plus declared grains. Scans th
 <Accordion title="Usage and options for dex maintain grain">
 
 ```text
-dex maintain grain [<object> ...]
+dex maintain grain [--include-elementary] [<object> ...]
 ```
 
 **Arguments**
@@ -111,6 +129,12 @@ dex maintain grain [<object> ...]
 | Argument | Description | Default |
 | --- | --- | --- |
 | `[<object> ...]` | object to check (default: the whole project) |  |
+
+**Options**
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `--include-elementary` | check the Elementary package's own relations too (left out by default) |  |
 
 </Accordion>
 
@@ -252,4 +276,4 @@ dex maintain diagnose [--invocations N] [<object> ...]
 
 Every command here also accepts the [global options](/dex/cli/overview#global-options).
 
-Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.19.2/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.
+Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.19.3/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.
