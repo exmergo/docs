@@ -17,6 +17,7 @@ Choose a command, then expand its usage and options. Every command here also acc
 | [`dex explore relationships`](#dex-explore-relationships) | infer how tables join, optionally verified |
 | [`dex explore map`](#dex-explore-map) | rank, profile and relate a warehouse into .dex/ |
 | [`dex explore diagram`](#dex-explore-diagram) | draw the cached map as a Mermaid ER diagram |
+| [`dex explore lineage`](#dex-explore-lineage) | the manifest's graph, and what a plan reached |
 | [`dex explore query`](#dex-explore-query) | run guarded SELECTs through the query firewall |
 | [`dex explore cluster`](#dex-explore-cluster) | k-means over a sampled scan of numeric columns |
 | [`dex explore semantic`](#dex-explore-semantic) | list, read or query the semantic layer |
@@ -141,6 +142,30 @@ dex explore diagram [--full] [--include-elementary]
 
 </Accordion>
 
+## dex explore lineage
+
+Read the dbt manifest's graph: sources, models, seeds, snapshots, semantic models and metrics, with typed edges, declarations, PII flags and attached tests. With `--for-plan`, mark each node edited, reached or outside, with the comparison and build evidence for each. Free and connectionless: it reads the manifest and the .dex/ store only.
+
+<Accordion title="Usage and options for dex explore lineage">
+
+```text
+dex explore lineage [--select SELECTOR] [--upstream N] [--downstream N]
+    [--for-plan PLAN-ID] [--for-plan-file FILE] [--full]
+```
+
+**Options**
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `--select SELECTOR` | dbt selection; a method only dbt evaluates is refused |  |
+| `--upstream N` | add the selection's ancestors, all of them or within N hops |  |
+| `--downstream N` | add the selection's descendants, all of them or within N hops |  |
+| `--for-plan PLAN-ID` | mark what this stored plan edited and reached |  |
+| `--for-plan-file FILE` | the same for an exported plan document (edits only) |  |
+| `--full` | lift every node, edge, test and PII cap |  |
+
+</Accordion>
+
 ## dex explore query
 
 Run one or more SELECT statements through the query firewall, which returns values only from profiled columns cleared of PII. Billed on metered connectors.
@@ -237,4 +262,4 @@ dex explore semantic [--metric METRICS] [--for-dimension DIMENSIONS]
 
 Every command here also accepts the [global options](/dex/cli/overview#global-options).
 
-Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.19.3/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.
+Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.19.4/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.

@@ -20,6 +20,7 @@ Choose a command, then expand its usage and options. Every command here also acc
 | [`dex transform plans`](#dex-transform-plans) | list stored plans, newest first |
 | [`dex transform macro`](#dex-transform-macro) | list shipped dbt macros, or plan one into the project |
 | [`dex transform references`](#dex-transform-references) | find where names are used across the project |
+| [`dex transform graph-check`](#dex-transform-graph-check) | compare the reference index with the graph that runs |
 | [`dex transform rename`](#dex-transform-rename) | plan every edit a rename needs |
 | [`dex transform remove`](#dex-transform-remove) | plan a definition's removal, refusing while reads remain |
 | [`dex transform place`](#dex-transform-place) | plan where a shared derived column should be defined |
@@ -205,6 +206,25 @@ dex transform references [--kind KIND] [--full] [--usage] <name> [<name> ...]
 | `--kind KIND` | narrow to one kind, such as model, column, var or metric |  |
 | `--full` | lift the cap of 200 occurrences across 50 files |  |
 | `--usage` | also report how other models use each model.column |  |
+
+</Accordion>
+
+## dex transform graph-check
+
+Compare the project graph dex reads from the files (the reference index) with the graph dbt runs: the manifest's depends_on, or a graph file an orchestrator wrote (`--graph-file`). Reports each edge found on one side only, as identifiers and codes. Repo-only and free; runs no dbt and opens no connection.
+
+<Accordion title="Usage and options for dex transform graph-check">
+
+```text
+dex transform graph-check [--graph-file PATH] [--full]
+```
+
+**Options**
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `--graph-file PATH` | a dex.project_graph file to compare against (default: the dbt manifest on disk) |  |
+| `--full` | lift the cap of 100 entries per list |  |
 
 </Accordion>
 
@@ -469,4 +489,4 @@ dex transform preflight [--target TARGET]
 
 Every command here also accepts the [global options](/dex/cli/overview#global-options).
 
-Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.19.3/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.
+Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.19.4/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.
