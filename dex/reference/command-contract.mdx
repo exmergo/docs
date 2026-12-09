@@ -134,13 +134,18 @@ dex feedback [--command <sub>]    -> what a bug report needs: data.environment (
                                      before any engine; allowed in values-free mode. A
                                      reason: internal error envelope carries data.report,
                                      the same prefilled bug link, never the error text
-dex connect test                  -> {capabilities, dialect, read_only: true}
+dex connect test                  -> {capabilities, dialect, read_only: true,
+                                     lock_scope: how far the store's spend lock
+                                     reaches, so how far the cumulative ceiling binds}
 dex config get [key]              -> the effective value of every setting, or of those
                                      under key, as flat rows under data.settings: value,
                                      source (file, default, derived, or environment), the
                                      line it was written on, and as_written when the
                                      file's spelling was normalized. A value under a
-                                     credential-like name is withheld. Reads only the
+                                     credential-like name is withheld, except a setting
+                                     that names an environment variable
+                                     (orchestration.instance.token_env), whose value
+                                     the schema holds to a name. Reads only the
                                      file, before any engine exists: no connection, no
                                      connector extra. Refuses a file no command could
                                      load, naming its problems in data.problems
@@ -369,6 +374,19 @@ dex init [<name>]                -> complete project setup: new dbt-backed Dex p
                                      (source_allowlist, elementary_schema) with
                                      blocking: false: a non-blocking input leaves init
                                      ok, and only blocking inputs make it an error.
+                                     data.prod_target proposes dbt_prod_target from the
+                                     profile's output names alone, never an output's
+                                     fields (#1658): an output beside the dev target
+                                     whose name transform build refuses as production
+                                     (prod, production, prd, live, release, main, any
+                                     case). One is `proposed` (target and the `dex config
+                                     set dbt_prod_target ... --comment` that sets it,
+                                     never written by init); several are `unresolved`
+                                     (reason_code `several_candidates`, each listed
+                                     under candidates, none chosen). Either adds the
+                                     missing input dbt_prod_target with blocking: false.
+                                     null where dbt_prod_target is already set or no
+                                     output looks like production.
 dex transform init "<name>"       -> legacy bootstrap of a dbt project skeleton; requires an explicit
                                      --connector (never defaults); refuses if a project exists;
                                      --layered-schemas routes staging/intermediate/marts to their
@@ -946,12 +964,16 @@ dex maintain coverage [<names>] [--full] [--mutate [--max-models N] [--target <t
                                      project's enabled resources (ephemeral models marked); package and
                                      disabled resources, disabled tests and tests on them are counted and
                                      named under excluded. Per resource: own tests by kind (generic,
-                                     singular, unit, freshness) with each data test's severity,
+                                     singular, unit, freshness, monitor) and a severity split of its data
+                                     tests other than monitors,
                                      downstream_tests apart (never own coverage; unit tests excluded),
                                      an incremental model's incremental_branch_tests (unit tests that
                                      override is_incremental to true), and columns: documented,
                                      asserted (a generic test attached), unasserted, and
-                                     undocumented_tested (listed, never counted). A generic test is
+                                     undocumented_tested (listed, never counted). A monitor is an
+                                     Elementary history test: it judges this run against earlier runs'
+                                     history, asserts neither the model nor any column, and counts
+                                     toward no assertion figure. A generic test is
                                      named by the test it applies and its column, never by its node
                                      name, which can carry its arguments. data.summary leads: each
                                      ratio is {numerator, denominator, of}, never one blended number.
@@ -1204,7 +1226,7 @@ each selected model does not yet declare, lays the supplied `declarations` over
 them field by field, and stores the lot as one capped plan, naming every model it
 skipped and why. The full shape, the refusals and
 what each field renders into:
-[`skills/transform/references/declarations.md`](https://github.com/exmergo/dex/blob/v1.19.4/skills/transform/references/declarations.md).
+[`skills/transform/references/declarations.md`](https://github.com/exmergo/dex/blob/v1.19.5/skills/transform/references/declarations.md).
 
 `kind` is one of `model_sql`, `schema_yml`, `semantic_yml` (optional on
 `semantic define|update`, which imply `semantic_yml`), `packages_yml`,
@@ -3546,4 +3568,4 @@ Because every skill, test, and benchmark depends on it, the contract was locked
 before the engine logic was built, and the subcommands fill in against this
 fixed boundary. Exploration, authoring, and maintenance are live today.
 
-Source: [`references/command-contract.md`](https://github.com/exmergo/dex/blob/v1.19.4/references/command-contract.md) ([edit on main](https://github.com/exmergo/dex/edit/main/references/command-contract.md)). This page is generated; change the source, not the site.
+Source: [`references/command-contract.md`](https://github.com/exmergo/dex/blob/v1.19.5/references/command-contract.md) ([edit on main](https://github.com/exmergo/dex/edit/main/references/command-contract.md)). This page is generated; change the source, not the site.

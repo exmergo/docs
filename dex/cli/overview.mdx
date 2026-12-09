@@ -30,6 +30,7 @@ No warehouse yet: `dex demo` seeds a local one, no credentials needed. Have one 
 | [`dex maintain`](/dex/cli/maintain) | detect drift against the last snapshot and propose the fix |
 | [`dex config`](/dex/cli/config) | read, check and change .dex/config.yml, as reviewable diffs |
 | [`dex demo`](/dex/cli/demo) | create a seeded local DuckDB warehouse to try dex against (no credentials, no network) |
+| [`dex mirror`](/dex/cli/mirror) | copy a MotherDuck database into a local DuckDB file dex owns (priced, confirmed; refresh by running it again) |
 | [`dex procedure`](/dex/cli/procedure) | print the agent procedure, or the block to paste into CLAUDE.md / AGENTS.md (no connection) |
 | [`dex feedback`](/dex/cli/feedback) | report a bug or suggest an improvement: the environment to paste and prefilled issue links (no connection, nothing sent) |
 
@@ -53,4 +54,4 @@ Every command accepts these. The last column says where on the command line each
 | `--cache-backend NAME` | where .dex/ state is kept for this run; must precede the group | before the group only |
 | `--project-format NAME` | transformation project format for this run; must precede the group | before the group only |
 
-Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.19.4/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.
+Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.19.5/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.

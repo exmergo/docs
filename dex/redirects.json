@@ -64,6 +64,14 @@
     "destination": "/dex/connectors/clickhouse"
   },
   {
+    "source": "/dex/references/motherduck",
+    "destination": "/dex/connectors/motherduck"
+  },
+  {
+    "source": "/dex/references/motherduck.md",
+    "destination": "/dex/connectors/motherduck"
+  },
+  {
     "source": "/dex/references/trino",
     "destination": "/dex/connectors/trino"
   },
@@ -206,6 +214,14 @@
   {
     "source": "/dex/references/host-integration.md",
     "destination": "/dex/reference/host-integration"
+  },
+  {
+    "source": "/dex/references/orchestration",
+    "destination": "/dex/reference/orchestration"
+  },
+  {
+    "source": "/dex/references/orchestration.md",
+    "destination": "/dex/reference/orchestration"
   },
   {
     "source": "/dex/references/dex-telemetry",
