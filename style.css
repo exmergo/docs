@@ -1,0 +1,239 @@
+/*
+ * The docs in exmergo.com's "engineering drawing" style: paper grounds, ink
+ * text, thin blue linework, square corners, and mono uppercase labels.
+ * Colours, background and fonts are set in docs.json; this file only adds
+ * what docs.json can't express. The tokens mirror exmergo.com's globals.css.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root {
+  --ex-paper: #f5f4ef;
+  --ex-paper-raised: #fbfaf7;
+  --ex-rule: #dad7cc;
+  --ex-ink: #0b1a3a;
+  --ex-ink-muted: #4a5468;
+  --ex-ink-faint: #8a91a0;
+  --ex-line: #1d4ed8;
+  --ex-line-soft: #93c5fd;
+  --ex-wash: #eff6ff;
+  --ex-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Dark mode: the same drawing on an ink-navy sheet. */
+html.dark {
+  --ex-paper: #0b1a3a;
+  --ex-paper-raised: #10224a;
+  --ex-rule: #24365e;
+  --ex-ink: #f5f4ef;
+  --ex-ink-muted: #b6bdcb;
+  --ex-ink-faint: #7f89a0;
+  --ex-line: #60a5fa;
+  --ex-line-soft: #2c4d8e;
+  --ex-wash: #132a5c;
+}
+
+::selection {
+  background: var(--ex-line-soft);
+  color: var(--ex-ink);
+}
+
+/* ---------------------------------------------------------------- Type */
+
+code,
+pre,
+kbd,
+.font-mono {
+  font-family: var(--ex-mono) !important;
+}
+
+#page-title,
+.mdx-content h1,
+.mdx-content h2,
+.mdx-content h3,
+.mdx-content h4 {
+  color: var(--ex-ink);
+  letter-spacing: -0.01em;
+}
+
+/* Section labels in mono capitals, as on exmergo.com's boxes. */
+.eyebrow,
+.sidebar-group-header,
+.sidebar-group-header * {
+  font-family: var(--ex-mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  color: var(--ex-line) !important;
+}
+
+.sidebar-group-header,
+.sidebar-group-header * {
+  color: var(--ex-ink-faint) !important;
+}
+
+/* ------------------------------------------------------ Square corners */
+
+#navbar a,
+#navbar button,
+#search-bar-entry,
+#search-bar-entry-mobile,
+#sidebar a,
+#page-context-menu,
+#page-context-menu-button,
+#pagination a,
+.card,
+.code-block,
+.code-block-background,
+.accordion,
+.callout,
+.mdx-content table,
+.mdx-content img,
+.mdx-content :not(pre) > code {
+  border-radius: 0 !important;
+}
+
+/* -------------------------------------------------------------- Navbar */
+
+#navbar {
+  background: var(--ex-paper);
+}
+
+#navbar-transition {
+  border-color: var(--ex-rule) !important;
+}
+
+#search-bar-entry,
+#search-bar-entry-mobile {
+  background: var(--ex-paper-raised) !important;
+  border: 1px solid var(--ex-rule) !important;
+  box-shadow: none !important;
+}
+
+#search-bar-entry:hover,
+#search-bar-entry-mobile:hover {
+  border-color: var(--ex-line) !important;
+}
+
+/* ------------------------------------------------------------- Sidebar */
+
+/* The current page: a blue rule on the left, not a filled pill. */
+#sidebar li[data-active="true"] > a {
+  background: var(--ex-wash) !important;
+  box-shadow: inset 2px 0 0 var(--ex-line);
+  color: var(--ex-line) !important;
+}
+
+#sidebar li:not([data-active="true"]) > a:hover {
+  background: transparent !important;
+  color: var(--ex-ink) !important;
+}
+
+/* ------------------------------------------------------- Cards, blocks */
+
+.card {
+  background: var(--ex-paper-raised) !important;
+  border: 1px solid var(--ex-line-soft) !important;
+  box-shadow: none !important;
+}
+
+.card:hover {
+  border-color: var(--ex-line) !important;
+}
+
+.code-block {
+  border: 1px solid var(--ex-rule) !important;
+  box-shadow: none !important;
+}
+
+.code-block-background {
+  background: var(--ex-paper-raised) !important;
+}
+
+html.dark .code-block-background {
+  background: #08142e !important;
+}
+
+/* Inline code: a light wash, no pill. */
+.mdx-content :not(pre) > code {
+  background: var(--ex-wash) !important;
+  border: 1px solid var(--ex-line-soft) !important;
+  color: var(--ex-ink) !important;
+  padding: 0.05em 0.35em;
+}
+
+.mdx-content :not(pre) > code::before,
+.mdx-content :not(pre) > code::after {
+  content: none;
+}
+
+.accordion,
+.callout {
+  border-width: 1px !important;
+  box-shadow: none !important;
+}
+
+/* Tables ruled like a drawing's spec table. */
+.mdx-content table {
+  border: 1px solid var(--ex-rule);
+  border-collapse: collapse;
+}
+
+.mdx-content th {
+  font-family: var(--ex-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ex-ink-faint);
+  background: var(--ex-paper-raised);
+}
+
+.mdx-content th,
+.mdx-content td {
+  border: 1px solid var(--ex-rule) !important;
+  padding: 0.55rem 0.75rem !important;
+}
+
+/* The fade behind a code block's copy button is drawn in the theme's own
+   white; the paper ground makes it a visible smudge. */
+.code-block-fade-overlay {
+  display: none !important;
+}
+
+/* Page buttons: copy page, previous and next. */
+#page-context-menu,
+#page-context-menu-button,
+#page-context-menu *,
+#pagination a {
+  border-radius: 0 !important;
+}
+
+/* #page-context-menu is the row around the buttons: leave it unpainted, or
+   it fills the full width on phones. */
+#page-context-menu {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#page-context-menu button,
+#page-context-menu-button,
+#pagination a {
+  background: var(--ex-paper-raised) !important;
+  border-color: var(--ex-rule) !important;
+  box-shadow: none !important;
+}
+
+#pagination a:hover {
+  border-color: var(--ex-line) !important;
+}
+
+/* ------------------------------------------------------------- Footer */
+
+#footer {
+  border-color: var(--ex-rule) !important;
+}
