@@ -192,6 +192,14 @@
     "destination": "/dex/reference/command-contract"
   },
   {
+    "source": "/dex/references/command-reference",
+    "destination": "/dex/reference/command-reference"
+  },
+  {
+    "source": "/dex/references/command-reference.md",
+    "destination": "/dex/reference/command-reference"
+  },
+  {
     "source": "/dex/references/project",
     "destination": "/dex/reference/project-formats"
   },

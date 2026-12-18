@@ -110,7 +110,7 @@ bills nothing; `null` means no connector was resolved.
 | Postgres | `db_load` | database-seconds | [`postgres.md`](/dex/connectors/postgres) |
 | ClickHouse | `db_load`, or `compute_time` on Cloud | database-seconds | [`clickhouse.md`](/dex/connectors/clickhouse) |
 | Trino | `db_load` (self-hosted; Galaxy is refused) | cluster-seconds | [`trino.md`](/dex/connectors/trino) |
-| MotherDuck | `compute_time` | compute-seconds (per statement on `pulse`; the statements plus one cooldown per command otherwise). dbt builds run free on the local mirror | [`motherduck.md`](/dex/connectors/motherduck) |
+| MotherDuck | `compute_time` | compute-seconds (per statement on `pulse`; the statements plus one cooldown per command otherwise). dbt dev builds run on MotherDuck, priced from a free compile and held to the budget on the clock | [`motherduck.md`](/dex/connectors/motherduck) |
 | DuckDB | `free_local` | nothing to confirm | [`duckdb.md`](/dex/connectors/duckdb) |
 | dbt Cloud Semantic Layer | `hosted` | no ceiling possible | see below |
 
@@ -384,4 +384,4 @@ The local backend (`--local`) executes through dex's own connector and keeps the
 full handshake. Which axis decides this is in
 [`semantic-layer.md`](/dex/semantic-layers/overview).
 
-Source: [`references/cost-controls.md`](https://github.com/exmergo/dex/blob/v1.19.5/references/cost-controls.md) ([edit on main](https://github.com/exmergo/dex/edit/main/references/cost-controls.md)). This page is generated; change the source, not the site.
+Source: [`references/cost-controls.md`](https://github.com/exmergo/dex/blob/v1.20.0/references/cost-controls.md) ([edit on main](https://github.com/exmergo/dex/edit/main/references/cost-controls.md)). This page is generated; change the source, not the site.

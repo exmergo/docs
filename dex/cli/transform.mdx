@@ -32,6 +32,7 @@ Choose a command, then expand its usage and options. Every command here also acc
 | [`dex transform ground`](#dex-transform-ground) | report what a plan depends on and how complete that is |
 | [`dex transform classify`](#dex-transform-classify) | classify what each edit's content actually contains |
 | [`dex transform preflight`](#dex-transform-preflight) | report what the warehouse will enforce on the next build |
+| [`dex transform orchestration`](#dex-transform-orchestration) | eject the Dex Dagster component to Python @dbt_assets |
 
 ## dex transform init
 
@@ -40,7 +41,8 @@ Propose a new dbt project as create diffs, for the connector named by `--connect
 <Accordion title="Usage and options for dex transform init">
 
 ```text
-dex transform init [--layered-schemas] [--in-place] [<name>]
+dex transform init [--layered-schemas] [--in-place] [--orchestrator NAME]
+    [<name>]
 ```
 
 **Arguments**
@@ -55,6 +57,7 @@ dex transform init [--layered-schemas] [--in-place] [<name>]
 | --- | --- | --- |
 | `--layered-schemas` | build each layer into its own schema |  |
 | `--in-place` | scaffold into the current directory instead of &lt;name>/ |  |
+| `--orchestrator NAME` | also scaffold a Dagster project; with no name, around the existing dbt project |  |
 
 </Accordion>
 
@@ -487,6 +490,30 @@ dex transform preflight [--target TARGET]
 
 </Accordion>
 
+## dex transform orchestration
+
+`orchestration eject` stores one plan that replaces the Dex component's defs.yaml with a Python module the team owns (@dbt_assets with a translator reading dex_schedule.yml) and marks the orchestration project ejected. One time: a project already ejected is refused. Repo-only and free; imports no Dagster and runs no dbt.
+
+<Accordion title="Usage and options for dex transform orchestration">
+
+```text
+dex transform orchestration [--component FOLDER] [<action>]
+```
+
+**Arguments**
+
+| Argument | Description | Default |
+| --- | --- | --- |
+| `[<action>]` | what to do: eject |  |
+
+**Options**
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `--component FOLDER` | the Dex component's folder, where the project holds more than one |  |
+
+</Accordion>
+
 Every command here also accepts the [global options](/dex/cli/overview#global-options).
 
-Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.19.5/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.
+Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.20.0/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.
