@@ -6,6 +6,22 @@ og:title: Changelog · Exmergo Dex
 twitter:title: Changelog · Exmergo Dex
 ---
 
+<Update label="1.20.1" description="2026-12-18">
+
+### Fixed
+
+- **`dex demo` builds dev before a plan's build through Dagster.** Its next steps
+  end with `dex transform build --target dev`: a `--for-plan` build reads its
+  parents from dev, which the demo left unbuilt, so the first one failed on a
+  missing parent and named the model's SQL as the defect (#1974). The transform
+  skill says so too.
+- **`transform plan` loads the code location when only `dex` is on `PATH`.** A
+  `uv tool install` links only `dex`, so the plan's load check found no `dbt` and
+  refused every orchestration plan with a withheld message (#1973). The load now
+  puts the `dbt` and `dg` beside Dex's interpreter first on its `PATH`.
+
+</Update>
+
 <Update label="1.20.0" description="2026-12-17">
 
 ### Added
@@ -1692,32 +1708,6 @@ twitter:title: Changelog · Exmergo Dex
   `transform build --verify` no longer prints a sqlglot warning to stderr for each
   installed package statement it cannot read, such as the Snowflake grant macros
   the Elementary package ships. ([#1546](https://github.com/exmergo/dex/pull/1546))
-
-</Update>
-
-<Update label="1.18.3" description="2026-11-21">
-
-### Added
-
-- **`transform plan --no-parse` stores a plan without running dbt.** The library
-  form is `DexEngine.plan(..., no_parse=True)`. It is for a host that must not run
-  repository-controlled code where it authors and parses the plan in a sandbox of
-  its own. Unlike `semantic_plan(no_parse=True)`, which still parses a
-  derivation it adds, nothing starts dbt. No parse of the post-change project runs, none of a declared mart's
-  derived semantic model (reported `unvalidated`, left out of the plan and offered
-  for `semantic plan`), and no
-  compile. Every structural check still runs. A model with Jinja control flow is
-  refused, since only dbt's compile can check it, and so is a `toggle` contract. ([#1533](https://github.com/exmergo/dex/pull/1533))
-
-### Fixed
-
-- **`transform test --mutate` names a unit test's overrides when it leaves the
-  test out.** A mutant is compiled once with the project's own vars and macros, so
-  a unit test with `overrides: vars` (or `env_vars`, or a macro other than
-  `is_incremental`) can fail the baseline and still pass in `transform build`. Its
-  entry in `data.baseline.excluded` now names the overridden keys as the reason
-  instead of calling the test already failing, and the refusal when no test passes
-  says which tests set overrides. ([#1396](https://github.com/exmergo/dex/pull/1396))
 
 </Update>
 
