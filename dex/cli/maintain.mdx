@@ -26,12 +26,12 @@ Choose a command, then expand its usage and options. Every command here also acc
 
 ## dex maintain snapshot
 
-Pin the current map and fingerprint the project layers as the baseline drift is measured against. `--project-only` opens no connection.
+Pin the current map and fingerprint the project layers as the baseline drift is measured against. `--finding` and `--relation` advance only what they name and carry the rest forward. `--project-only` opens no connection.
 
 <Accordion title="Usage and options for dex maintain snapshot">
 
 ```text
-dex maintain snapshot [--project-only]
+dex maintain snapshot [--project-only] [--finding ID] [--relation NAME]
 ```
 
 **Options**
@@ -39,6 +39,8 @@ dex maintain snapshot [--project-only]
 | Option | Description | Default |
 | --- | --- | --- |
 | `--project-only` | refingerprint only the project layers; opens no connection |  |
+| `--finding ID` | advance only the part this finding_id is on; repeatable, comma-separated |  |
+| `--relation NAME` | advance only this warehouse relation; repeatable, comma-separated |  |
 
 </Accordion>
 
@@ -163,7 +165,8 @@ Store the reconciling edits as a plan of diffs tagged mechanical or advisory. Ne
 <Accordion title="Usage and options for dex maintain reconcile">
 
 ```text
-dex maintain reconcile [{schema,volume,grain,semantic,orchestration}]
+dex maintain reconcile [--finding ID] [--relation NAME]
+    [--rename RELATION.OLD=NEW] [{schema,volume,grain,semantic,orchestration}]
 ```
 
 **Arguments**
@@ -172,16 +175,24 @@ dex maintain reconcile [{schema,volume,grain,semantic,orchestration}]
 | --- | --- | --- |
 | `[{schema,volume,grain,semantic,orchestration}]` | reconcile only this drift class (default: all) |  |
 
+**Options**
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `--finding ID` | reconcile only this finding_id; repeatable, comma-separated |  |
+| `--relation NAME` | reconcile only findings on this relation; repeatable, comma-separated |  |
+| `--rename RELATION.OLD=NEW` | confirm a possible_rename; repeatable, comma-separated |  |
+
 </Accordion>
 
 ## dex maintain verify
 
-Check build status, column contracts, row population, grain and join contracts against the built relations. Mostly free metadata; view row counts and join probes are offered with an estimate.
+Check build status, column contracts, row population, grain and join contracts against the built relations, and metrics against their declared limits. Mostly free metadata; view row counts, join probes and metric queries are offered with an estimate.
 
 <Accordion title="Usage and options for dex maintain verify">
 
 ```text
-dex maintain verify [--target TARGET] [<object> ...]
+dex maintain verify [--target TARGET] [--local] [--api] [<object> ...]
 ```
 
 **Arguments**
@@ -195,6 +206,8 @@ dex maintain verify [--target TARGET] [<object> ...]
 | Option | Description | Default |
 | --- | --- | --- |
 | `--target TARGET` | dbt dev target to verify against; prod-looking targets are refused |  |
+| `--local` | have Dex compute metrics with a declared limit |  |
+| `--api` | have the vendor compute limited metrics; no cost ceiling |  |
 
 </Accordion>
 
@@ -276,4 +289,4 @@ dex maintain diagnose [--invocations N] [<object> ...]
 
 Every command here also accepts the [global options](/dex/cli/overview#global-options).
 
-Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.20.2/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.
+Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.20.3/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.

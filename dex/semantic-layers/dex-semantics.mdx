@@ -25,13 +25,13 @@ layer you already use. Three steps:
 3. **Keep the context.** The declaration flows into tests, semantic models and
    the next agent session.
 
-On [ADE-bench](https://github.com/exmergo/dex/blob/v1.20.2/benchmarks/ade_bench/README.md), the same model (Claude Sonnet
+On [ADE-bench](https://github.com/exmergo/dex/blob/v1.20.3/benchmarks/ade_bench/README.md), the same model (Claude Sonnet
 5.5) failed 15 of 75 tasks with Dex and 20 without it: **25% fewer failed
 tasks**, 60 of 75 solved against 55. One scored attempt per task; the
 comparison is the whole guided Dex workflow, not declarations alone.
 
 The field-by-field contract is
-[Declarations: what a model means](https://github.com/exmergo/dex/blob/v1.20.2/skills/transform/references/declarations.md).
+[Declarations: what a model means](https://github.com/exmergo/dex/blob/v1.20.3/skills/transform/references/declarations.md).
 This page is the overview.
 
 ## The imperial accounts
@@ -126,8 +126,12 @@ leaves the warehouse):
 | `grain` | `grain_broken`, with the duplicate count |
 | `population.filters` | `population_contradicted`, with the count of rows that should not be there |
 | `population.parent` | `parent_population_missing` and `parent_population_unexpected`, as distinct-key counts |
+| `range` with a minimum or maximum | `range_out_of_bounds`, with the violating row count |
 | `unit: fraction` or `percent` | `unit_out_of_range`, with the observed range |
+| a `limit` on a metric (`maintain verify` only) | `metric_out_of_bounds`, with the value, the limit and the period |
+| `date_format` on a text column | `date_format_mismatch`, with the count of values that are not dates written that way |
 | `additivity: additive` on a running total | `additivity_contradicted` |
+| `not_future` on a time column | `future_values`, with the count of rows later than the warehouse's clock |
 | `history` on a snapshot-derived model | the temporal contract findings, as entity counts |
 
 A change to an existing model is also read against its declaration before it
@@ -181,7 +185,7 @@ has a metadata key, and as the last sentence of the description everywhere.
 
 Snowflake Semantic Views and Databricks Metric Views are written as files in
 the repository. Dex deploys nothing to either platform. Which layers Dex can
-also query is in the [semantic layers table](https://github.com/exmergo/dex/blob/v1.20.2/README.md#semantic-layers).
+also query is in the [semantic layers table](https://github.com/exmergo/dex/blob/v1.20.3/README.md#semantic-layers).
 
 ## Adopting it on an existing project
 
@@ -202,13 +206,13 @@ only, so it is free on every connector.
 
 ## Further reading
 
-- [Declarations: what a model means](https://github.com/exmergo/dex/blob/v1.20.2/skills/transform/references/declarations.md):
+- [Declarations: what a model means](https://github.com/exmergo/dex/blob/v1.20.3/skills/transform/references/declarations.md):
   every field, what it renders into, and every check.
 - [Querying the semantic layer](/dex/semantic-layers/overview): the catalog and governed
   queries over the layer a declaration feeds.
 - [The command contract](/dex/reference/command-contract): `transform plan`,
   `transform declare`, `transform build --verify` and `maintain verify` in full.
-- [ADE-bench results](https://github.com/exmergo/dex/blob/v1.20.2/benchmarks/ade_bench/README.md): the run behind the
+- [ADE-bench results](https://github.com/exmergo/dex/blob/v1.20.3/benchmarks/ade_bench/README.md): the run behind the
   25% figure.
 
-Source: [`references/dex-semantics.md`](https://github.com/exmergo/dex/blob/v1.20.2/references/dex-semantics.md) ([edit on main](https://github.com/exmergo/dex/edit/main/references/dex-semantics.md)). This page is generated; change the source, not the site.
+Source: [`references/dex-semantics.md`](https://github.com/exmergo/dex/blob/v1.20.3/references/dex-semantics.md) ([edit on main](https://github.com/exmergo/dex/edit/main/references/dex-semantics.md)). This page is generated; change the source, not the site.
