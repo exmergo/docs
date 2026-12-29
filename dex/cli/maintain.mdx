@@ -17,6 +17,7 @@ Choose a command, then expand its usage and options. Every command here also acc
 | [`dex maintain schema`](#dex-maintain-schema) | detect added, dropped, retyped or renamed columns |
 | [`dex maintain volume`](#dex-maintain-volume) | detect row counts that collapsed, emptied or spiked |
 | [`dex maintain grain`](#dex-maintain-grain) | detect lost key uniqueness and changed grain |
+| [`dex maintain shape`](#dex-maintain-shape) | detect paths added, dropped or retyped in a JSON column |
 | [`dex maintain semantic`](#dex-maintain-semantic) | detect semantic definition drift and dangling references |
 | [`dex maintain reconcile`](#dex-maintain-reconcile) | propose the edits that reconcile detected drift |
 | [`dex maintain verify`](#dex-maintain-verify) | check the project is correct now, with no baseline |
@@ -140,6 +141,24 @@ dex maintain grain [--include-elementary] [<object> ...]
 
 </Accordion>
 
+## dex maintain shape
+
+Compare the shape of each JSON column the project declares as a payload (meta.dex.payload, or a raw log's payload) with the one the snapshot pinned: paths, types and presence, never a value. Scans the column, so it is billed on metered connectors.
+
+<Accordion title="Usage and options for dex maintain shape">
+
+```text
+dex maintain shape [<object> ...]
+```
+
+**Arguments**
+
+| Argument | Description | Default |
+| --- | --- | --- |
+| `[<object> ...]` | object to check (default: the whole project) |  |
+
+</Accordion>
+
 ## dex maintain semantic
 
 Report changed, added and removed semantic definitions and references that no longer resolve, for free. Dimension cardinality change is a scan, offered with an estimate.
@@ -166,14 +185,15 @@ Store the reconciling edits as a plan of diffs tagged mechanical or advisory. Ne
 
 ```text
 dex maintain reconcile [--finding ID] [--relation NAME]
-    [--rename RELATION.OLD=NEW] [{schema,volume,grain,semantic,orchestration}]
+    [--rename RELATION.OLD=NEW]
+    [{schema,volume,grain,shape,semantic,orchestration}]
 ```
 
 **Arguments**
 
 | Argument | Description | Default |
 | --- | --- | --- |
-| `[{schema,volume,grain,semantic,orchestration}]` | reconcile only this drift class (default: all) |  |
+| `[{schema,volume,grain,shape,semantic,orchestration}]` | reconcile only this drift class (default: all) |  |
 
 **Options**
 
@@ -289,4 +309,4 @@ dex maintain diagnose [--invocations N] [<object> ...]
 
 Every command here also accepts the [global options](/dex/cli/overview#global-options).
 
-Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.20.3/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.
+Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.20.4/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.

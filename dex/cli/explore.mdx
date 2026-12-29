@@ -19,6 +19,7 @@ Choose a command, then expand its usage and options. Every command here also acc
 | [`dex explore diagram`](#dex-explore-diagram) | draw the cached map as a Mermaid ER diagram |
 | [`dex explore lineage`](#dex-explore-lineage) | the manifest's graph, and what a plan reached |
 | [`dex explore query`](#dex-explore-query) | run guarded SELECTs through the query firewall |
+| [`dex explore shape`](#dex-explore-shape) | structure of a JSON column: paths, types, presence |
 | [`dex explore cluster`](#dex-explore-cluster) | k-means over a sampled scan of numeric columns |
 | [`dex explore semantic`](#dex-explore-semantic) | list, read or query the semantic layer |
 
@@ -150,7 +151,8 @@ Read the dbt manifest's graph: sources, models, seeds, snapshots, semantic model
 
 ```text
 dex explore lineage [--select SELECTOR] [--upstream N] [--downstream N]
-    [--for-plan PLAN-ID] [--for-plan-file FILE] [--full]
+    [--for-plan PLAN-ID] [--for-plan-file FILE] [--compare SELECTOR] [--feeds]
+    [--full]
 ```
 
 **Options**
@@ -162,6 +164,8 @@ dex explore lineage [--select SELECTOR] [--upstream N] [--downstream N]
 | `--downstream N` | add the selection's descendants, all of them or within N hops |  |
 | `--for-plan PLAN-ID` | mark what this stored plan edited and reached |  |
 | `--for-plan-file FILE` | the same for an exported plan document (edits only) |  |
+| `--compare SELECTOR` | mark what both selectors read and what only one reads |  |
+| `--feeds` | with `--compare`: compare what each feeds instead |  |
 | `--full` | lift every node, edge, test and PII cap |  |
 
 </Accordion>
@@ -191,6 +195,35 @@ dex explore query [--sql-file FILE] [--across DATASETS] [--target TARGET]
 | `--across DATASETS` | run each statement once per dataset, substituted for \{ds\} |  |
 | `--target TARGET` | also read this dbt dev target's namespace; prod-looking targets are refused |  |
 | `--no-auto-profile` | refuse unprofiled objects instead of profiling them first |  |
+
+</Accordion>
+
+## dex explore shape
+
+Read one text or JSON column that holds JSON and report every path, its types and how many rows hold it. No value is returned, and an object used as a map is reported without its keys. DuckDB and BigQuery; billed on BigQuery, so it quotes the cost first.
+
+<Accordion title="Usage and options for dex explore shape">
+
+```text
+dex explore shape [--column COLUMN] [--depth N] [--max-paths N] [--map-keys N]
+    [--target TARGET] <relation>
+```
+
+**Arguments**
+
+| Argument | Description | Default |
+| --- | --- | --- |
+| `<relation>` | table or view to read |  |
+
+**Options**
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `--column COLUMN` | the text or JSON column that holds the documents |  |
+| `--depth N` | levels to walk below the root (default 6, at most 12) |  |
+| `--max-paths N` | paths to list (default 500, at most 5000) |  |
+| `--map-keys N` | distinct keys that make an object a map (default 100) |  |
+| `--target TARGET` | also read this dbt dev target's namespace; prod-looking targets are refused |  |
 
 </Accordion>
 
@@ -262,4 +295,4 @@ dex explore semantic [--metric METRICS] [--for-dimension DIMENSIONS]
 
 Every command here also accepts the [global options](/dex/cli/overview#global-options).
 
-Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.20.3/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.
+Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.20.4/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.

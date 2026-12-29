@@ -324,6 +324,13 @@ Verification after a build (`--verify`) gets only what dbt left of the budget.
 Generated tests (`declarations.render_tests`) are priced per production run
 against the token's database, as on every connector.
 
+## The shape of a JSON column
+
+`explore shape <relation> --column <column>` reads the live table with DuckDB's own
+statement, priced in compute-seconds and confirmed
+([Pricing the shape of a JSON column](/dex/guardrails/cost-controls#pricing-the-shape-of-a-json-column)). Every row is read.
+Under `read_from: mirror` it reads the local copy instead, and is free.
+
 ## The mirror
 
 The mirror is optional. `dex mirror` copies the allowlisted **tables** of the
@@ -424,4 +431,4 @@ compute-seconds on a `pulse` instance. The `motherduck` job of the integration
 workflow runs them once the repository variable `DEX_MOTHERDUCK_CI` is set;
 `scripts/setup_motherduck_ci.sh` does the one-time setup (`CONTRIBUTING.md`).
 
-Source: [`references/motherduck.md`](https://github.com/exmergo/dex/blob/v1.20.3/references/motherduck.md) ([edit on main](https://github.com/exmergo/dex/edit/main/references/motherduck.md)). This page is generated; change the source, not the site.
+Source: [`references/motherduck.md`](https://github.com/exmergo/dex/blob/v1.20.4/references/motherduck.md) ([edit on main](https://github.com/exmergo/dex/edit/main/references/motherduck.md)). This page is generated; change the source, not the site.

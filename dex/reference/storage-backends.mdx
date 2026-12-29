@@ -657,6 +657,10 @@ order:
 | dotted path | `mypkg.stores:my_store` | a factory reachable by import, with no packaging work |
 | entry point | `acme` | a name an installed distribution registered under `exmergo_dex_core.stores` |
 
+A dotted path names a module installed beside dex, or one in a directory the user
+put on `PYTHONPATH`. The repository dex runs in is not searched, so its committed
+configuration cannot by itself have dex import a file from it.
+
 The entry point is what makes a published backend feel like a shipped one:
 
 ```toml
@@ -699,4 +703,4 @@ configuration model to bind against. The factory contract keeps the two concerns
 apart: a store is still just a class with the right methods, and construction is a
 separate thing you implement only if you want it.
 
-Source: [`references/storage.md`](https://github.com/exmergo/dex/blob/v1.20.3/references/storage.md) ([edit on main](https://github.com/exmergo/dex/edit/main/references/storage.md)). This page is generated; change the source, not the site.
+Source: [`references/storage.md`](https://github.com/exmergo/dex/blob/v1.20.4/references/storage.md) ([edit on main](https://github.com/exmergo/dex/edit/main/references/storage.md)). This page is generated; change the source, not the site.

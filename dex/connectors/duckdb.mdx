@@ -284,7 +284,7 @@ and those are checked and warned about when populated.
 ## Capabilities probe
 
 ```bash
-uv run python -m exmergo_dex_core --path ./warehouse.duckdb connect test
+uv run python -P -m exmergo_dex_core --path ./warehouse.duckdb connect test
 ```
 
 returns an envelope whose `data` reports `connector`, `dialect`, `read_only:
@@ -298,4 +298,4 @@ paradigms layer onto the proven loop at v0.2. It also matches ADE-bench's
 DuckDB mode and Spider2.0-DBT's dbt engine, so the test engine and the benchmark
 engine are the same engine.
 
-Source: [`references/duckdb.md`](https://github.com/exmergo/dex/blob/v1.20.3/references/duckdb.md) ([edit on main](https://github.com/exmergo/dex/edit/main/references/duckdb.md)). This page is generated; change the source, not the site.
+Source: [`references/duckdb.md`](https://github.com/exmergo/dex/blob/v1.20.4/references/duckdb.md) ([edit on main](https://github.com/exmergo/dex/edit/main/references/duckdb.md)). This page is generated; change the source, not the site.
