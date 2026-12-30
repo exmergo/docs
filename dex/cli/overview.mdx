@@ -46,6 +46,7 @@ Every command accepts these. The last column says where on the command line each
 | `--project PROJECT` | BigQuery project (the older spelling of `--scope`) | before the group or after the subcommand |
 | `--dataset DATASET` | BigQuery dataset, repeatable (the older spelling of `--scope`) | before the group or after the subcommand |
 | `--repo-root DIR` | directory to resolve .dex/config.yml from, walking up (default: .) | before the group or after the subcommand |
+| `--config-root DIR` | read .dex/config.yml from DIR; its relative paths resolve there | before the group or after the subcommand |
 | `--confirm` | run a billed command after its cost was quoted | before the group or after the subcommand |
 | `--budget AMOUNT` | spend this command may use, in the connector's cost unit | before the group or after the subcommand |
 | `--session-ceiling AMOUNT` | answer the one-time ask: commit a daily ceiling (DEX_SESSION_CEILING_CAP caps) | before the group or after the subcommand |
@@ -54,4 +55,4 @@ Every command accepts these. The last column says where on the command line each
 | `--cache-backend NAME` | where .dex/ state is kept for this run; must precede the group | before the group only |
 | `--project-format NAME` | transformation project format for this run; must precede the group | before the group only |
 
-Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.20.4/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.
+Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.20.5/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.

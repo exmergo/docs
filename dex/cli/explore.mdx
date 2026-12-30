@@ -25,7 +25,7 @@ Choose a command, then expand its usage and options. Every command here also acc
 
 ## dex explore inventory
 
-Summarize the objects in scope from metadata. `--rank` orders them by what matters and caps the list. Free metadata on every connector.
+Summarize the objects in scope from metadata. `--rank` orders them by what matters and caps the list. Free metadata on every connector; a raw log's contract is offered with its price where reading it bills.
 
 <Accordion title="Usage and options for dex explore inventory">
 
@@ -145,14 +145,14 @@ dex explore diagram [--full] [--include-elementary]
 
 ## dex explore lineage
 
-Read the dbt manifest's graph: sources, models, seeds, snapshots, semantic models and metrics, with typed edges, declarations, PII flags and attached tests. With `--for-plan`, mark each node edited, reached or outside, with the comparison and build evidence for each. Free and connectionless: it reads the manifest and the .dex/ store only.
+Read the dbt manifest's graph: sources, models, seeds, snapshots, semantic models and metrics, with typed edges, declarations, PII flags and attached tests. With `--for-plan`, mark each node edited, reached or outside, with the comparison and build evidence for each. `--columns` adds the columns each edge carries, read from compiled SQL. Free and connectionless: it reads the manifest and the .dex/ store only.
 
 <Accordion title="Usage and options for dex explore lineage">
 
 ```text
 dex explore lineage [--select SELECTOR] [--upstream N] [--downstream N]
     [--for-plan PLAN-ID] [--for-plan-file FILE] [--compare SELECTOR] [--feeds]
-    [--full]
+    [--columns] [--column MODEL.COLUMN] [--json-paths] [--full]
 ```
 
 **Options**
@@ -166,6 +166,9 @@ dex explore lineage [--select SELECTOR] [--upstream N] [--downstream N]
 | `--for-plan-file FILE` | the same for an exported plan document (edits only) |  |
 | `--compare SELECTOR` | mark what both selectors read and what only one reads |  |
 | `--feeds` | with `--compare`: compare what each feeds instead |  |
+| `--columns` | add the columns each edge carries, from compiled SQL |  |
+| `--column MODEL.COLUMN` | follow one column to its sources (or `--downstream`) |  |
+| `--json-paths` | with `--column` on a JSON column: each path read, by what |  |
 | `--full` | lift every node, edge, test and PII cap |  |
 
 </Accordion>
@@ -295,4 +298,4 @@ dex explore semantic [--metric METRICS] [--for-dimension DIMENSIONS]
 
 Every command here also accepts the [global options](/dex/cli/overview#global-options).
 
-Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.20.4/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.
+Source: [`packages/dex-core/src/exmergo_dex_core/cli.py`](https://github.com/exmergo/dex/blob/v1.20.5/packages/dex-core/src/exmergo_dex_core/cli.py) ([edit on main](https://github.com/exmergo/dex/edit/main/packages/dex-core/src/exmergo_dex_core/cli.py)). This page is generated; change the source, not the site.
